@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASB Entrance Exam Portal — BCA / BBA / B.Com</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Use a system font stack for fast loading; google fonts optional -->
+  <meta name="description" content="ASB Entrance Exam portal — 25 MCQs, 60 minutes. BCA / BBA / B.Com admissions." />
+</head>
+<body>
+  <div class="site-wrap">
+    <!-- HEADER / HERO -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="brand">
+          <!-- Using uploaded file path as instructed -->
+          <img class="logo" src="/mnt/data/3385650e-903e-494a-b3a0-1f0c7045633c.png" alt="ASB logo">
+          <div class="brand-text">
+            <h1>ASB Entrance Exam 2026</h1>
+            <p class="lead">Admissions · BCA • BBA • B.Com</p>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <div class="meta">25 MCQs • 60 minutes • Medium–High</div>
+          <a class="btn primary" href="#exam">Start Exam</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN GRID -->
+    <main class="container">
+      <section class="left card">
+        <h2>Instructions</h2>
+        <p class="muted">Read carefully before you start. Keep a valid photo ID and a stable internet connection.</p>
+
+        <ul class="checklist">
+          <li>Sign in with a Google account is required (if enabled in the form).</li>
+          <li>One attempt only. Do not refresh the page while taking the test.</li>
+          <li>Use a laptop/desktop or a full-screen mobile browser for best experience.</li>
+          <li>The exam is auto-graded (MCQs). Results will be emailed/announced later.</li>
+        </ul>
+
+        <div class="info-grid">
+          <div>
+            <h3>Exam Date</h3>
+            <p class="muted">DD MMM, 2026</p>
+          </div>
+          <div>
+            <h3>Time</h3>
+            <p class="muted">10:00 AM — 11:00 AM (IST)</p>
+          </div>
+          <div>
+            <h3>Total Marks</h3>
+            <p class="muted">100 (25 × 4)</p>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <p class="muted">admissions@asbcollege.in<br>+91 99xxxx xxxx</p>
+          </div>
+        </div>
+
+        <div class="notes">
+          <p><strong>Tip:</strong> If the embedded form doesn't load, use the direct Google Form link (backup). Allow popups if browser blocks the form.</p>
+        </div>
+      </section>
+
+      <aside class="right card" id="exam">
+        <h3 style="margin-top:0">Exam Portal</h3>
+        <p class="muted">Click inside the form to begin. Use the Start Exam button in the header to jump here.</p>
+
+        <div class="frame-wrap">
+          <!-- REPLACE the src value below with your Google Form embed src (use Google's embed code). -->
+          <!-- Example embed src should look like: https://docs.google.com/forms/d/e/FORM_ID/viewform?embedded=true -->
+          <iframe id="examFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSdw9YHaMcF3YMfBiyIu7oJTL4OfZkmplW-jf_ZcdJiCCGZDvw/viewform?usp=header" title="ASB Entrance Exam Form"></iframe>
+        </div>
+
+        <div class="support">
+          <p class="muted">Having trouble? Contact admissions@asbcollege.in or call +91 99xxxx xxxx</p>
+          <p style="margin-top:6px"><strong>Do a quick test submission</strong> using a spare account to ensure responses land in your spreadsheet.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>© ASB College Admissions • Built for entrance exam • Hosted on GitHub Pages</p>
+        <p class="muted">Note: This portal embeds a Google Form for answer collection. For strict proctoring consider a dedicated proctoring tool.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Small script to auto-adjust iframe height and smooth scroll -->
+  <script>
+    (function(){
+      const iframe = document.getElementById('examFrame');
+      function resizeIframe(){
+        const headerHeight = document.querySelector('.hero').offsetHeight;
+        const viewportH = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
+        // leave some space for footer and padding
+        const desired = viewportH - headerHeight - 160;
+        iframe.style.height = (desired > 420 ? desired : 420) + 'px';
+      }
+      window.addEventListener('resize', resizeIframe);
+      window.addEventListener('load', resizeIframe);
+
+      // Smooth scroll for "Start Exam" anchor
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', function(e){
+          e.preventDefault();
+          const id = this.getAttribute('href').slice(1);
+          const el = document.getElementById(id);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
